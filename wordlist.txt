@@ -1,0 +1,5 @@
+John Smith
+Born 15/03/1990
+Loves football and his dog Max
+Works at TechCorp
+Favorite number 7
