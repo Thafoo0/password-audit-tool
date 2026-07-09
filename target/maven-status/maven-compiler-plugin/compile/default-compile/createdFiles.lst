@@ -1,2 +1,4 @@
-com\froot\Main.class
+com\froot\LlmClient.class
 com\froot\PasswordRules.class
+com\froot\Main.class
+com\froot\ConfigLoader.class
