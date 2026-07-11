@@ -1,4 +1,8 @@
+com\froot\CombinatorialEngine.class
 com\froot\LlmClient.class
 com\froot\PasswordRules.class
-com\froot\Main.class
+com\froot\ParallelGenerator.class
 com\froot\ConfigLoader.class
+com\froot\PasswordWriter.class
+com\froot\PasswordMutator.class
+com\froot\Main.class

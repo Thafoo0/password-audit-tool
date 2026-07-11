@@ -1,8 +1,19 @@
 package com.froot;
 
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
         try {
+            // Test PasswordWriter first
+            PasswordWriter writer = new PasswordWriter("test_output.txt");
+            writer.writePassword("test1");
+            writer.writePassword("test2");
+            writer.writePassword("test3");
+            writer.close();
+            System.out.println("Check test_output.txt");
+            
+            // AI analysis (existing code)
             LlmClient client = new LlmClient();
             String content = java.nio.file.Files.readString(
                 java.nio.file.Path.of("wordlist.txt")

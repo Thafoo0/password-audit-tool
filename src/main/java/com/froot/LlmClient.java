@@ -62,23 +62,28 @@ public class LlmClient {
         return response.body();
     }
     
-    public PasswordRules analyzeText(String fileContent) throws Exception {
+public PasswordRules analyzeText(String fileContent) throws Exception {
+    
+    String systemPrompt = """
+        TASK: Analyze the provided personal information and extract password generation patterns.
         
-        String systemPrompt = """
-            TASK: Analyze the provided personal information and extract password generation patterns.
-            
-            RULES:
-            1. Extract ONLY facts from the text. Do not invent information.
-            2. Identify: names, dates, hobbies, pets, companies, numbers, sports teams.
-            3. Generate likely password patterns (e.g., "John1990", "MaxFootball7").
-            4. Suggest common leet substitutions found in the text (e.g., if "password" appears, suggest {"a":"@","o":"0"}).
-            
-            OUTPUT FORMAT: Respond with ONLY a JSON object. No markdown code blocks. No explanations.
-            Required keys: "keywords", "dates", "patterns", "substitutions".
-            
-            TEXT:
-            """ + fileContent;
+        RULES:
+        1. Extract ONLY facts from the text. Do not invent information.
+        2. Identify: names, dates, hobbies, pets, companies, numbers, sports teams.
+        3. Generate likely password patterns (e.g., "John1990", "MaxFootball7").
+        4. Suggest common leet substitutions found in the text (e.g., if "password" appears, suggest {"a":"@","o":"0"}).
         
+        OUTPUT FORMAT: Respond with ONLY a JSON object. No markdown code blocks. No explanations.
+        "keywords", "dates", and "patterns" MUST be JSON arrays of strings, never objects.
+        "substitutions" MUST be a JSON object of letter-to-symbol pairs.
+        
+        EXAMPLE of correct format:
+        {"keywords": ["john", "smith"], "dates": ["1990"], "patterns": ["john1990"], "substitutions": {"a": "@"}}
+        
+        TEXT:
+        """ + fileContent;
+    
+    for (int attempt = 0; attempt < 3; attempt++) {
         String rawResponse = sendPrompt(systemPrompt);
         
         JsonObject outer = JsonParser.parseString(rawResponse).getAsJsonObject();
@@ -90,7 +95,15 @@ public class LlmClient {
             .get(0).getAsJsonObject()
             .get("text").getAsString();
         
-        Gson gson = new Gson();
-        return gson.fromJson(innerJson, PasswordRules.class);
+        try {
+            Gson gson = new Gson();
+            PasswordRules rules = gson.fromJson(innerJson, PasswordRules.class);
+            return rules; // success, exit immediately
+        } catch (Exception e) {
+            System.out.println("AI returned bad JSON structure, retrying analysis (attempt " + (attempt + 1) + ")...");
+        }
     }
+    
+    throw new RuntimeException("AI failed to return valid JSON after 3 attempts");
+}
 }
