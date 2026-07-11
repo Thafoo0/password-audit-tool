@@ -27,8 +27,13 @@ public class Main {
             rules.getDates()
         );
 
-List<String> keywordCombos = engine.generateKeywordCombinations(cleanedKeywords);
-bases.addAll(keywordCombos);
+            List<String> keywordCombos = engine.generateKeywordCombinations(cleanedKeywords);
+            bases.addAll(keywordCombos);
+
+            // Year combinations
+            List<String> years = List.of("2003","2006","2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027");
+            List<String> yearCombos = engine.generateKeywordCombinations(years);
+            bases.addAll(yearCombos);
             
             // Step 4 & 5: Mutate and write
             PasswordWriter writer = new PasswordWriter("result_wordlist.txt");
