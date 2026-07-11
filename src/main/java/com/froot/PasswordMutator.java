@@ -25,11 +25,11 @@ public class PasswordMutator {
     }
     
     public static List<String> addSuffixes(String word) {
-        List<String> results = new ArrayList<>();
-        String[] suffixes = {"", "123", "!", "1", "2024", "2025", "2026"};
-        for (String s : suffixes) {
-            results.add(word + s);
-        }
-        return results;
+    List<String> results = new ArrayList<>();
+    String[] suffixes = {"", "123", "!", "1"};
+    for (String s : suffixes) {
+        results.add(word + s);
     }
+    return results;
+}
 }
