@@ -1,5 +1,3 @@
-name : farah bensliman
-favorite caracter : farah,bensliman,abdellah,abdelah,abdlah,soufian,khadija
-favorite animal : dog
-birth year : 2006,2007,2008,2002,2001,2003
-other year : 2020,2021,2022,2023,2024,2025,2026,2027
+name : ahmed aab
+nicknames : skies,akaza,hassan
+birthday : 2003
